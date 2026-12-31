@@ -118,6 +118,7 @@ function Tag({ children, tone='neutral', size='md', icon }) {
 
 // ─── Status dot ──────────────────────────────────────────────
 function StatusDot({ status }) {
+  if (window.HY_CONSULT_PAUSED) status = 'off';
   const map = {
     online: { c:'var(--status-online)', label:'相談受付中' },
     busy:   { c:'var(--status-busy)',   label:'返信に時間がかかる場合あり' },

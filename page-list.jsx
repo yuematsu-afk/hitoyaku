@@ -15,7 +15,7 @@ function dbRowToPharmacist(row) {
     languages: row.languages || ['日本語'],
     onlineAvailable: row.online_available ?? true,
     inPersonAvailable: row.in_person_available ?? true,
-    status: row.status || 'off',
+    status: window.HY_CONSULT_PAUSED ? 'off' : (row.status || 'off'),
     shortMessage: row.short_message || '',
     profile: row.profile || '',
     career: row.career || [],

@@ -60,6 +60,33 @@ function PageConsult({ pharmacistId, mode: initialMode }) {
     }
   };
 
+  if (window.HY_CONSULT_PAUSED) {
+    return (
+      <div style={{background:'var(--bg-base)'}}>
+        <SiteHeader current="consult"/>
+        <Breadcrumb items={[{label:'トップ',go:'top'},{label:'相談する'}]}/>
+        <section style={{padding:'40px 0 80px'}}>
+          <div className="container-narrow">
+            <div style={{background:'var(--brand-wash)', borderRadius:'var(--r-24)', padding: isMobile ? '40px 20px' : '56px 48px', textAlign:'center'}}>
+              <div style={{fontSize:12, letterSpacing:'.2em', color:'var(--brand-deep)', fontWeight:600, marginBottom:14}}>
+                — CONSULT
+              </div>
+              <h1 style={{fontFamily:'var(--font-serif)', fontWeight:600, fontSize:'clamp(24px,3vw,32px)', lineHeight:1.5, margin:'0 0 16px', color:'var(--ink-1)'}}>
+                現在、ご相談の受付を休止しています。
+              </h1>
+              <p style={{fontSize:15, color:'var(--ink-2)', lineHeight:1.95, maxWidth:520, margin:'0 auto 28px'}}>
+                ご不便をおかけし申し訳ございません。再開の際はこのページでお知らせいたします。<br/>
+                お薬について急ぎ確認したいことがある場合は、かかりつけの薬局・医療機関にご相談ください。
+              </p>
+              <Button variant="ghost" onClick={()=>window.HY_NAV?.('top')}>トップに戻る</Button>
+            </div>
+          </div>
+        </section>
+        <SiteFooter/>
+      </div>
+    );
+  }
+
   return (
     <div style={{background:'var(--bg-base)'}}>
       <SiteHeader current="consult"/>
